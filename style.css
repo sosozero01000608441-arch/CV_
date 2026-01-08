@@ -62,30 +62,34 @@ body {
     transition: all 0.3s ease;
 }
 
-/* Layout */
+/* Layout & Base Responsiveness */
 .container {
+    width: 100%;
     max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
 }
 
 .cv-body-content {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 3rem;
-    margin: 3rem auto;
-    padding: 0 2rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 2rem;
+    margin-block: 3rem;
+    padding-inline: 1.5rem;
     max-width: 1200px;
+    margin-inline: auto;
 }
 
-/* RTL Adjustment for Grid */
-html[dir="rtl"] .cv-body-content {
-    grid-template-columns: 2fr 1fr;
+@media (max-width: 1024px) {
+    .cv-body-content {
+        gap: 1.5rem;
+    }
 }
 
 @media (max-width: 992px) {
     .cv-body-content {
         grid-template-columns: 1fr;
+        margin-block: 1.5rem;
     }
 }
 
@@ -121,31 +125,25 @@ html[dir="rtl"] .lang-switcher {
     transform: translateY(-2px);
 }
 
-/* Hero Section */
+/* Hero Section - Fluid & Responsive */
 .hero-section {
     position: relative;
-    padding: 6rem 0 12rem;
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(8rem, 15vw, 12rem);
     background: linear-gradient(180deg, #fff 0%, #fdf9fb 100%);
     text-align: center;
     overflow: hidden;
 }
 
-.hero-section::before {
-    content: '';
-    position: absolute;
-    top: -100px;
-    right: -100px;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
-    opacity: 0.4;
-    border-radius: 50%;
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .hero-image-wrapper {
-    width: 200px;
-    height: 200px;
-    margin: 0 auto 2rem;
+    width: clamp(150px, 40vw, 200px);
+    height: clamp(150px, 40vw, 200px);
+    margin-block-end: 2rem;
     position: relative;
 }
 
@@ -162,30 +160,37 @@ html[dir="rtl"] .lang-switcher {
     z-index: 2;
 }
 
+.hero-content {
+    width: 100%;
+    max-width: 800px;
+}
+
 .hero-name {
-    font-size: 3rem;
+    font-size: clamp(2rem, 8vw, 3.5rem);
     font-weight: 800;
     color: var(--secondary-color);
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.5px;
+    margin-block-end: 0.5rem;
+    line-height: 1.2;
 }
 
 .hero-title {
     display: inline-block;
     background: var(--primary-light);
     color: var(--secondary-color);
-    padding: 0.4rem 2rem;
+    padding: 0.5rem 1.5rem;
     border-radius: 50px;
     font-weight: 600;
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    margin-block-end: 1.5rem;
 }
 
 .hero-intro {
-    max-width: 650px;
-    margin: 0 auto 2.5rem;
+    margin-inline: auto;
+    margin-block-end: 2.5rem;
     color: var(--text-muted);
-    font-size: 1.1rem;
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    line-height: 1.7;
+    max-width: 60ch;
 }
 
 /* Buttons */
@@ -232,46 +237,52 @@ html[dir="rtl"] .lang-switcher {
     flex-wrap: wrap;
 }
 
-/* Sections & Cards */
+/* Sections & Cards - Optimized Spacing */
 .section {
-    padding: 2rem 0;
+    padding-block: clamp(1rem, 5vw, 2.5rem);
 }
 
 .section-title {
-    font-size: 1.8rem;
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
     font-weight: 800;
     color: var(--secondary-color);
-    margin-bottom: 2rem;
+    margin-block-end: 1.5rem;
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .section-title i {
     color: var(--primary-color);
-    font-size: 1.4rem;
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+    flex-shrink: 0;
 }
 
-/* Highlighting headings for ATS & UX */
 .section-title::after {
     content: '';
     flex: 1;
-    height: 1.5px;
-    background: linear-gradient(to right, var(--primary-light), transparent);
+    height: 2px;
+    background: linear-gradient(to var(--inline-end), var(--primary-light), transparent);
 }
 
-html[dir="rtl"] .section-title::after {
-    background: linear-gradient(to left, var(--primary-light), transparent);
+/* Helper variable for logical gradients */
+html[dir="ltr"] {
+    --inline-end: right;
+}
+
+html[dir="rtl"] {
+    --inline-end: left;
 }
 
 .card {
     background: var(--white);
     border-radius: var(--br-lg);
-    padding: 2.2rem;
+    padding: clamp(1.2rem, 4vw, 2.2rem);
     box-shadow: var(--shadow-soft);
     border: 1px solid rgba(123, 91, 167, 0.05);
-    margin-bottom: 2rem;
-    transition: all 0.4s ease;
+    margin-block-end: 1.5rem;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    word-wrap: break-word;
 }
 
 .card:hover {
@@ -281,20 +292,23 @@ html[dir="rtl"] .section-title::after {
 }
 
 /* Experience Timeline */
+/* Experience Timeline - Using Logical Properties */
 .timeline {
     position: relative;
-    border-left: 2px solid var(--primary-light);
-    padding-left: 30px;
-    margin-left: 10px;
+    border-inline-start: 2px solid var(--primary-light);
+    padding-inline-start: 30px;
+    margin-inline-start: 10px;
 }
 
-html[dir="rtl"] .timeline {
-    border-left: 0;
-    border-right: 2px solid var(--primary-light);
-    padding-left: 0;
-    padding-right: 30px;
-    margin-left: 0;
-    margin-right: 10px;
+@media (max-width: 576px) {
+    .timeline {
+        padding-inline-start: 20px;
+        margin-inline-start: 5px;
+    }
+
+    .timeline-dot {
+        inset-inline-start: -28px !important;
+    }
 }
 
 .timeline-item {
@@ -304,18 +318,13 @@ html[dir="rtl"] .timeline {
 
 .timeline-dot {
     position: absolute;
-    left: -38px;
+    inset-inline-start: -38px;
     top: 5px;
     width: 14px;
     height: 14px;
     background: white;
     border: 3px solid var(--primary-color);
     border-radius: 50%;
-}
-
-html[dir="rtl"] .timeline-dot {
-    left: auto;
-    right: -38px;
 }
 
 .job-header {
@@ -343,87 +352,117 @@ html[dir="rtl"] .timeline-dot {
     font-weight: 700;
 }
 
+/* Responsibilities Section - Job Details */
 .job-details {
     list-style: none;
+    display: flex;
+    flex-direction: row;
+    /* Default layout handles both LTR and RTL via 'dir' attribute */
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .job-details {
+        flex-direction: column;
+    }
 }
 
 .job-details li {
-    position: relative;
-    padding-left: 1.5rem;
-    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
     color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: start;
+    /* Naturally right for AR, left for EN */
+    width: 100%;
 }
 
-html[dir="rtl"] .job-details li {
-    padding-left: 0;
-    padding-right: 1.5rem;
+/* Side-by-side on desktop if content is short */
+@media (min-width: 993px) {
+    .job-details li {
+        flex: 1 1 300px;
+    }
 }
 
 .job-details li::before {
     content: '•';
-    position: absolute;
-    left: 0;
     color: var(--accent-color);
     font-weight: bold;
     font-size: 1.5rem;
-    line-height: 1.2;
-}
-
-html[dir="rtl"] .job-details li::before {
-    left: auto;
-    right: 0;
+    line-height: 1;
+    margin-top: -2px;
+    flex-shrink: 0;
 }
 
 /* Sidebar Sections */
+/* Sidebar Sections Support */
+.side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
 .side-column .section-title {
-    font-size: 1.4rem;
+    font-size: clamp(1.2rem, 4.5vw, 1.5rem);
 }
 
 .contact-grid {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1rem;
 }
 
 .contact-card {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
     text-decoration: none;
     color: var(--text-color);
     padding: 1rem;
     border-radius: var(--br-sm);
     background: #fdfdfd;
-    transition: all 0.3s;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.contact-card:hover {
+    border-color: var(--primary-color);
+    background: var(--white);
 }
 
 .contact-card i {
-    width: 35px;
-    height: 35px;
+    width: 40px;
+    height: 40px;
     background: var(--primary-light);
     color: var(--secondary-color);
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .email-text {
     font-size: 0.85rem;
-    /* Better fit for sideways email */
+    word-break: break-all;
 }
 
-/* Skills Badges */
+/* Skills Badges - Better Wrapping */
 .skills-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 .skill-category h3 {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--secondary-color);
-    margin-bottom: 1rem;
+    margin-block-end: 0.8rem;
     border-bottom: 1px dashed var(--primary-light);
     display: inline-block;
 }
@@ -431,51 +470,65 @@ html[dir="rtl"] .job-details li::before {
 .skills-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 }
 
 .skill-item {
     background: white;
-    padding: 6px 16px;
+    padding: 5px 14px;
     border-radius: 50px;
     border: 1px solid var(--primary-light);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 600;
     color: var(--text-color);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-    transition: all 0.3s;
+    transition: all 0.3s ease;
 }
 
 .skill-item:hover {
     background: var(--secondary-color);
     color: white;
     border-color: var(--secondary-color);
+    transform: translateY(-2px);
 }
 
-/* Education IconBox */
+/* Education Layout */
+.education-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
 .education-card {
     text-align: center;
 }
 
 .education-card h3 {
-    margin-top: 1rem;
+    margin-block-start: 1rem;
+    font-size: 1.1rem;
+}
+
+.education-card .institution {
+    font-size: 0.95rem;
+    color: var(--text-muted);
 }
 
 .education-card .year {
     font-weight: 800;
     color: var(--primary-color);
+    margin-block-start: 0.5rem;
 }
 
 .icon-box {
     width: 60px;
     height: 60px;
-    margin: 0 auto;
+    margin-inline: auto;
     background: var(--primary-light);
     color: var(--secondary-color);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     border-radius: 50%;
 }
 
@@ -630,24 +683,22 @@ html[dir="rtl"] .job-details li::before {
     }
 
     .job-details li {
-        margin-bottom: 2px;
+        margin-bottom: 4px;
+        font-size: 9pt;
+        line-height: 1.4;
+        display: flex;
+        gap: 8px;
     }
 
-    .skill-item {
-        border: 1px solid #ddd;
-        padding: 1px 6px;
-        font-size: 8.5pt;
-        background: white !important;
+    .job-details li::before {
+        margin-top: -1px;
+        font-size: 1.2rem;
     }
 
     .timeline {
         border-width: 1.5px;
-        padding-right: 20px;
-    }
-
-    html[dir="rtl"] .timeline {
-        padding-right: 20px;
-        padding-left: 0;
+        padding-inline-start: 20px;
+        padding-inline-end: 0;
     }
 
     .timeline-dot {
